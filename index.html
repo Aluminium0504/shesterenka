@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://al0508.app.n8n.cloud; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Шестерёнка — автосервис в Москве</title>
+  <meta name="description" content="Автосервис «Шестерёнка» в Москве: диагностика от 1 000 ₽, ТО по регламенту, ремонт двигателя и подвески. Смета до работ, гарантия 6 месяцев. Москва и область.">
+  <meta name="theme-color" content="#0B0C0A">
+  <meta name="color-scheme" content="dark light">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Автосервис «Шестерёнка»">
+  <meta property="og:title" content="Шестерёнка — автосервис, где всё сходится">
+  <meta property="og:description" content="Диагностика от 1 000 ₽, честная смета и гарантия 6 месяцев. Москва и область.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Unbounded:wght@400;600;800&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"/>
+    </symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+      <path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"/>
+    </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m4 12.5 5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+    </symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24">
+      <g fill="currentColor">
+        <rect x="10.7" y="0.6" width="2.6" height="4.2" rx="0.5"/>
+        <rect x="10.7" y="0.6" width="2.6" height="4.2" rx="0.5" transform="rotate(45 12 12)"/>
+        <rect x="10.7" y="0.6" width="2.6" height="4.2" rx="0.5" transform="rotate(90 12 12)"/>
+        <rect x="10.7" y="0.6" width="2.6" height="4.2" rx="0.5" transform="rotate(135 12 12)"/>
+        <rect x="10.7" y="0.6" width="2.6" height="4.2" rx="0.5" transform="rotate(180 12 12)"/>
+        <rect x="10.7" y="0.6" width="2.6" height="4.2" rx="0.5" transform="rotate(225 12 12)"/>
+        <rect x="10.7" y="0.6" width="2.6" height="4.2" rx="0.5" transform="rotate(270 12 12)"/>
+        <rect x="10.7" y="0.6" width="2.6" height="4.2" rx="0.5" transform="rotate(315 12 12)"/>
+      </g>
+      <circle cx="12" cy="12" r="6.4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="12" cy="12" r="2.3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M12 7v5.4l3.4 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M12 21.5s7-6.3 7-11.4a7 7 0 1 0-14 0c0 5.1 7 11.4 7 11.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 2.8 4.8 5.8v5.3c0 4.6 3 8.2 7.2 10.1 4.2-1.9 7.2-5.5 7.2-10.1V5.8L12 2.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="m8.7 11.8 2.3 2.4 4.4-4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <div class="ticker__group">
+        <span class="ticker__item">Диагностика от 1 000 ₽</span><span class="ticker__dot">◆</span>
+        <span class="ticker__item">Гарантия 6 месяцев</span><span class="ticker__dot">◆</span>
+        <span class="ticker__item">Приём по записи</span><span class="ticker__dot">◆</span>
+        <span class="ticker__item">Москва и область</span><span class="ticker__dot">◆</span>
+        <span class="ticker__item">Без навязанных работ</span><span class="ticker__dot">◆</span>
+        <span class="ticker__item">Наличные, карты, СБП</span><span class="ticker__dot">◆</span>
+        <span class="ticker__item">Пн–Пт 09:00–19:00</span><span class="ticker__dot">◆</span>
+      </div>
+      <div class="ticker__group">
+        <span class="ticker__item">Диагностика от 1 000 ₽</span><span class="ticker__dot">◆</span>
+        <span class="ticker__item">Гарантия 6 месяцев</span><span class="ticker__dot">◆</span>
+        <span class="ticker__item">Приём по записи</span><span class="ticker__dot">◆</span>
+        <span class="ticker__item">Москва и область</span><span class="ticker__dot">◆</span>
+        <span class="ticker__item">Без навязанных работ</span><span class="ticker__dot">◆</span>
+        <span class="ticker__item">Наличные, карты, СБП</span><span class="ticker__dot">◆</span>
+        <span class="ticker__item">Пн–Пт 09:00–19:00</span><span class="ticker__dot">◆</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="shell site-header__inner">
+      <a class="logo" href="#top" aria-label="«Шестерёнка» — в начало страницы">
+        <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <g fill="currentColor">
+            <rect x="18" y="0.6" width="4" height="7.4" rx="1"/>
+            <rect x="18" y="0.6" width="4" height="7.4" rx="1" transform="rotate(45 20 20)"/>
+            <rect x="18" y="0.6" width="4" height="7.4" rx="1" transform="rotate(90 20 20)"/>
+            <rect x="18" y="0.6" width="4" height="7.4" rx="1" transform="rotate(135 20 20)"/>
+            <rect x="18" y="0.6" width="4" height="7.4" rx="1" transform="rotate(180 20 20)"/>
+            <rect x="18" y="0.6" width="4" height="7.4" rx="1" transform="rotate(225 20 20)"/>
+            <rect x="18" y="0.6" width="4" height="7.4" rx="1" transform="rotate(270 20 20)"/>
+            <rect x="18" y="0.6" width="4" height="7.4" rx="1" transform="rotate(315 20 20)"/>
+          </g>
+          <circle cx="20" cy="20" r="11.2" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <circle cx="20" cy="20" r="3.8" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        </svg>
+        <span class="logo__text">Шестерёнка<span class="logo__sub">автосервис · Москва</span></span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#uslugi">Услуги</a></li>
+          <li><a class="nav__link" href="#process">Как работаем</a></li>
+          <li><a class="nav__link" href="#ceny">Цены</a></li>
+          <li><a class="nav__link" href="#otzyvy">Отзывы</a></li>
+          <li><a class="nav__link" href="#kontakty">Контакты</a></li>
+          <li class="nav__cta"><a class="btn btn--accent" href="#zayavka">Заказать звонок</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="btn btn--accent btn--sm site-header__cta" href="#zayavka">Заказать звонок</a>
+        <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+        </button>
+      </div>
+    </div>
+    <div class="progress" aria-hidden="true"><span class="progress__bar" id="progress-bar"></span></div>
+  </header>
+
+  <main id="main">
+
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <img class="hero__gear" src="assets/img/gear-blueprint.svg" alt="" width="640" height="640" aria-hidden="true" decoding="async">
+      <div class="hero__grid-bg" aria-hidden="true"></div>
+      <div class="shell hero__inner">
+        <div class="hero__main">
+          <p class="eyebrow">
+            <span class="eyebrow__index">МСК</span>
+            <span class="eyebrow__text">Автосервис · Москва</span>
+          </p>
+          <h1 class="hero__title" id="hero-title">Сервис,<br>где всё<br><em>сходится</em></h1>
+          <p class="hero__lead">Диагностика от 1 000 ₽, смета до начала работ и гарантия 6 месяцев. Показываем каждый узел на подъёмнике — без «сюрпризов» в счёте.</p>
+          <div class="hero__actions">
+            <a class="btn btn--accent" href="#zayavka">
+              Заказать звонок
+              <svg class="icon btn__icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#ceny">
+              Прайс-лист
+              <svg class="icon btn__icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg>
+            </a>
+          </div>
+          <ul class="hero__notes">
+            <li>Смета до ремонта</li>
+            <li>Без навязанных работ</li>
+            <li>Приём по записи</li>
+          </ul>
+        </div>
+
+        <div class="hero__aside">
+          <div class="spec-card">
+            <div class="spec-card__head">
+              <span>Паспорт сервиса</span>
+              <span class="spec-card__no">№ 018-МСК</span>
+            </div>
+            <dl class="spec-list">
+              <div class="spec-list__row">
+                <dt>Режим работы</dt>
+                <dd>Пн–Пт 09:00–19:00<br>Сб 10:00–17:00 · Вс — выходной</dd>
+              </div>
+              <div class="spec-list__row">
+                <dt>Приём</dt>
+                <dd>по предварительной записи</dd>
+              </div>
+              <div class="spec-list__row">
+                <dt>Диагностика</dt>
+                <dd>компьютерная — 1 500 ₽<br>подвески — 1 000 ₽</dd>
+              </div>
+              <div class="spec-list__row">
+                <dt>Гарантия</dt>
+                <dd>6 месяцев на работы<br>на запчасти — гарантия производителя</dd>
+              </div>
+              <div class="spec-list__row">
+                <dt>Оплата</dt>
+                <dd>наличные, карты, СБП</dd>
+              </div>
+            </dl>
+            <p class="spec-card__foot">Техконтроль — главный механик С. Ковалёв</p>
+          </div>
+
+          <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+            <defs>
+              <path id="stamp-arc" d="M60 60 m-43 0 a43 43 0 1 1 86 0 a43 43 0 1 1 -86 0"/>
+            </defs>
+            <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="60" cy="60" r="38.5" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+            <text class="stamp__arc"><textPath href="#stamp-arc" startOffset="3">ШЕСТЕРЁНКА · ТЕХКОНТРОЛЬ</textPath></text>
+            <text class="stamp__big" x="60" y="57" text-anchor="middle">6</text>
+            <text class="stamp__small" x="60" y="71" text-anchor="middle">МЕСЯЦЕВ</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <div class="statbar">
+      <ul class="shell statbar__list">
+                <li class="stat"><span class="stat__value">18 400</span><span class="stat__label">машин отремонтировано</span></li>
+        <li class="stat"><span class="stat__value">4,9</span><span class="stat__label">из 5 — рейтинг сервиса</span></li>
+        <li class="stat"><span class="stat__value">6 мес</span><span class="stat__label">гарантия на работы</span></li>
+      </ul>
+    </div>
+
+    <section class="section services" id="uslugi" aria-labelledby="uslugi-title">
+      <div class="shell">
+        <header class="section__head">
+          <p class="eyebrow"><span class="eyebrow__index">01</span><span class="eyebrow__text">Услуги</span></p>
+          <h2 class="section__title" id="uslugi-title">Шесть причин<br>заехать</h2>
+          <p class="section__lead">Легковые авто и кроссоверы всех марок. Работаем по регламенту сервиса, а не по памяти мастера.</p>
+        </header>
+
+        <ol class="services__list">
+          <li data-reveal>
+            <a class="service" href="#zayavka">
+              <span class="service__num">01</span>
+              <span class="service__name">Диагностика</span>
+              <span class="service__desc">Компьютерная — 1 500 ₽, подвески — 1 000 ₽. Смета — на месте.</span>
+              <span class="service__price">от 1 000 ₽</span>
+              <span class="service__go"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></span>
+            </a>
+          </li>
+          <li data-reveal>
+            <a class="service" href="#zayavka">
+              <span class="service__num">02</span>
+              <span class="service__name">ТО по регламенту</span>
+              <span class="service__desc">Масло — 2 000 ₽, масляный фильтр — 600 ₽, воздушный — 500 ₽, свечи — 1 800 ₽.</span>
+              <span class="service__price">от 2 000 ₽</span>
+              <span class="service__go"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></span>
+            </a>
+          </li>
+          <li data-reveal>
+            <a class="service" href="#zayavka">
+              <span class="service__num">03</span>
+              <span class="service__name">Двигатель и ГРМ</span>
+              <span class="service__desc">Замена ремня ГРМ — 12 000 ₽. Ремонт двигателя — после диагностики.</span>
+              <span class="service__price">от 12 000 ₽</span>
+              <span class="service__go"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></span>
+            </a>
+          </li>
+          <li data-reveal>
+            <a class="service" href="#zayavka">
+              <span class="service__num">04</span>
+              <span class="service__name">Подвеска и рулевое</span>
+              <span class="service__desc">Диагностика подвески — 1 000 ₽. Ремонт — по смете после диагностики.</span>
+              <span class="service__price">по смете</span>
+              <span class="service__go"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></span>
+            </a>
+          </li>
+          <li data-reveal>
+            <a class="service" href="#zayavka">
+              <span class="service__num">05</span>
+              <span class="service__name">Тормоза</span>
+              <span class="service__desc">Колодки (передние) — 3 500 ₽, диски — 6 500 ₽.</span>
+              <span class="service__price">от 3 500 ₽</span>
+              <span class="service__go"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></span>
+            </a>
+          </li>
+          <li data-reveal>
+            <a class="service" href="#zayavka">
+              <span class="service__num">06</span>
+              <span class="service__name">Климат и зажигание</span>
+              <span class="service__desc">Заправка кондиционера — 3 200 ₽, свечи зажигания — 1 800 ₽.</span>
+              <span class="service__price">от 1 800 ₽</span>
+              <span class="service__go"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></span>
+            </a>
+          </li>
+        </ol>
+        <p class="services__note">Точную стоимость называем после диагностики — и не меняем её без вашего согласия.</p>
+      </div>
+    </section>
+
+    <section class="section process" id="process" aria-labelledby="process-title">
+      <div class="shell">
+        <header class="section__head">
+          <p class="eyebrow"><span class="eyebrow__index">02</span><span class="eyebrow__text">Порядок работы</span></p>
+          <h2 class="section__title" id="process-title">Четыре шага<br>без сюрпризов</h2>
+          <p class="section__lead">Вы всегда знаете, что происходит с машиной и сколько это стоит. До того, как что-то начнётся.</p>
+        </header>
+        <ol class="steps">
+          <li class="step" data-reveal>
+            <span class="step__num">01</span>
+            <h3 class="step__title">Звонок</h3>
+            <p class="step__text">Уточняем симптомы и свободное окно. Запись занимает две минуты, без анкет и «менеджеров по счастью».</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__num">02</span>
+            <h3 class="step__title">Диагностика</h3>
+            <p class="step__text">Проверяем на подъёмнике. Показываем проблему и снимаем на видео — чтобы было видно, за что платите.</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__num">03</span>
+            <h3 class="step__title">Смета</h3>
+            <p class="step__text">Фиксируем стоп-цену письменно. Любая дополнительная работа — только после звонка и вашего «да».</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__num">04</span>
+            <h3 class="step__title">Ремонт</h3>
+            <p class="step__text">Делаем, проверяем на тест-драйве, выдаём с фотоотчётом и гарантией 6 месяцев.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="manifest" aria-label="Принцип работы сервиса">
+      <div class="shell manifest__inner">
+        <svg class="manifest__gear icon" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg>
+        <p class="manifest__text">Ремонт — это не лотерея.<br><em>Это технология.</em></p>
+      </div>
+    </section>
+
+    <section class="section section--paper prices" id="ceny" aria-labelledby="ceny-title">
+      <div class="shell">
+        <header class="section__head">
+          <p class="eyebrow"><span class="eyebrow__index">03</span><span class="eyebrow__text">Прайс-лист</span></p>
+          <h2 class="section__title" id="ceny-title">Цены<br>по прайсу</h2>
+          <p class="section__lead">Работы — по прайсу проекта. Запчасти оплачиваются отдельно.</p>
+        </header>
+
+        <div class="prices__grid">
+          <div class="prices__col" data-reveal>
+            <h3 class="prices__sub">Диагностика и ТО</h3>
+            <ul class="pricelist">
+              <li><span class="pricelist__name">Компьютерная диагностика</span><span class="pricelist__dots" aria-hidden="true"></span><span class="pricelist__value">1 500 ₽</span></li>
+              <li><span class="pricelist__name">Диагностика подвески</span><span class="pricelist__dots" aria-hidden="true"></span><span class="pricelist__value">1 000 ₽</span></li>
+              <li><span class="pricelist__name">Замена масла двигателя</span><span class="pricelist__dots" aria-hidden="true"></span><span class="pricelist__value">2 000 ₽</span></li>
+              <li><span class="pricelist__name">Замена масляного фильтра</span><span class="pricelist__dots" aria-hidden="true"></span><span class="pricelist__value">600 ₽</span></li>
+              <li><span class="pricelist__name">Замена воздушного фильтра</span><span class="pricelist__dots" aria-hidden="true"></span><span class="pricelist__value">500 ₽</span></li>
+              <li><span class="pricelist__name">Замена свечей зажигания</span><span class="pricelist__dots" aria-hidden="true"></span><span class="pricelist__value">1 800 ₽</span></li>
+            </ul>
+          </div>
+          <div class="prices__col" data-reveal>
+            <h3 class="prices__sub">Ремонт и регулировка</h3>
+            <ul class="pricelist">
+              <li><span class="pricelist__name">Замена тормозных колодок (передних)</span><span class="pricelist__dots" aria-hidden="true"></span><span class="pricelist__value">3 500 ₽</span></li>
+              <li><span class="pricelist__name">Замена тормозных дисков</span><span class="pricelist__dots" aria-hidden="true"></span><span class="pricelist__value">6 500 ₽</span></li>
+              <li><span class="pricelist__name">Замена ремня ГРМ</span><span class="pricelist__dots" aria-hidden="true"></span><span class="pricelist__value">12 000 ₽</span></li>
+              <li><span class="pricelist__name">Заправка кондиционера</span><span class="pricelist__dots" aria-hidden="true"></span><span class="pricelist__value">3 200 ₽</span></li>
+              <li><span class="pricelist__name">Шиномонтаж (4 колеса)</span><span class="pricelist__dots" aria-hidden="true"></span><span class="pricelist__value">2 400 ₽</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="prices__note">Стоимость запчастей оплачивается отдельно. Срочное обслуживание — с наценкой 20% к цене работы. Диагностика бесплатна только при ремонте стоимостью свыше 25 000 ₽; при меньшей сумме компьютерная диагностика — 1 500 ₽, диагностика подвески — 1 000 ₽.</p>
+
+        <div class="prices__more">
+          <a class="btn btn--ghost-dark" href="price.html">
+            Прайс-лист отдельной страницей
+            <svg class="icon btn__icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section why" id="pochemu" aria-labelledby="why-title">
+      <div class="shell">
+        <header class="section__head">
+          <p class="eyebrow"><span class="eyebrow__index">04</span><span class="eyebrow__text">Почему нам доверяют</span></p>
+          <h2 class="section__title" id="why-title">Скучно,<br>зато честно</h2>
+          <p class="section__lead">Мы не обещаем «сервис мечты». Мы обещаем смету, срок и гарантию — и выполняем их.</p>
+        </header>
+
+        <div class="why__grid">
+          <article class="why__card why__card--accent" data-reveal>
+            <span class="why__num">01</span>
+            <h3 class="why__title">Стоп-цена</h3>
+            <p class="why__text">Смету фиксируем письменно. Если при ремонте найдётся ещё неисправность — сначала уведомляем и согласовываем, потом делаем.</p>
+          </article>
+          <article class="why__card" data-reveal>
+            <span class="why__num">02</span>
+            <h3 class="why__title">Диагностика 0 ₽</h3>
+            <p class="why__text">Только при ремонте стоимостью свыше 25 000 ₽. При меньшей сумме: компьютерная — 1 500 ₽, подвески — 1 000 ₽.</p>
+          </article>
+          <article class="why__card" data-reveal>
+            <span class="why__num">03</span>
+            <h3 class="why__title">Гарантия 6 месяцев</h3>
+            <p class="why__text">На выполненные работы — 6 месяцев. На запчасти действует гарантия производителя.</p>
+          </article>
+          <article class="why__card" data-reveal>
+            <span class="why__num">04</span>
+            <h3 class="why__title">Мастера, не стажёры</h3>
+            <p class="why__text">Средний опыт механиков — 11 лет. Каждую машину после ремонта проверяет главный механик.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reviews" id="otzyvy" aria-labelledby="otzyvy-title">
+      <div class="shell">
+        <header class="section__head">
+          <p class="eyebrow"><span class="eyebrow__index">05</span><span class="eyebrow__text">Отзывы</span></p>
+          <h2 class="section__title" id="otzyvy-title">Что говорят<br>после выдачи</h2>
+          <p class="section__lead">Средняя оценка — 4,9 из 5 по 1 200 отзывам на картах. Ниже — три типичных сценария.</p>
+        </header>
+
+        <div class="reviews__grid">
+          <figure class="review" data-reveal>
+            <blockquote><p>Приехал с плавающим стуком в передней части. Нашли быстро — шаровая опора. Показали на подъёмнике, поменяли в тот же день. Без «а давайте ещё вот это».</p></blockquote>
+            <figcaption>
+              <span class="review__name">Дмитрий</span>
+              <span class="review__car">BMW 3, 2017</span>
+              <span class="review__date">ноябрь 2026</span>
+            </figcaption>
+            <span class="review__stamp">Отзыв принят</span>
+          </figure>
+          <figure class="review" data-reveal>
+            <blockquote><p>ТО вышло дешевле, чем у дилера, и без списка «срочно надо менять всё». Фотоотчёт прислали сразу после работ — приятно, когда не надо стоять над душой.</p></blockquote>
+            <figcaption>
+              <span class="review__name">Анна</span>
+              <span class="review__car">Kia Rio, 2021</span>
+              <span class="review__date">октябрь 2026</span>
+            </figcaption>
+            <span class="review__stamp">Отзыв принят</span>
+          </figure>
+          <figure class="review" data-reveal>
+            <blockquote><p>Спасли перед отпуском: кондиционер не холодил. Заправили, нашли утечку, которую не увидел предыдущий сервис. По времени — два часа вместо обещанных трёх.</p></blockquote>
+            <figcaption>
+              <span class="review__name">Игорь</span>
+              <span class="review__car">Skoda Octavia, 2019</span>
+              <span class="review__date">сентябрь 2026</span>
+            </figcaption>
+            <span class="review__stamp">Отзыв принят</span>
+          </figure>
+        </div>
+        <p class="reviews__meta">4,9 из 5 — Яндекс Карты и 2ГИС, 1 200 отзывов.</p>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="shell faq__grid">
+        <div class="faq__side">
+          <p class="eyebrow"><span class="eyebrow__index">06</span><span class="eyebrow__text">Вопросы</span></p>
+          <h2 class="section__title" id="faq-title">Спрашивают<br>чаще всего</h2>
+          <p class="section__lead">Не нашли свой вопрос? Оставьте номер в форме ниже — ответим без скриптов и переадресаций.</p>
+        </div>
+
+        <div class="faq__list">
+          <details class="faq__item" open>
+            <summary>Какая гарантия на работы и запчасти?</summary>
+            <div class="faq__body"><p>На выполненные работы — гарантия 6 месяцев. На запчасти действует гарантия производителя. Это условия регламента обслуживания.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Что, если при ремонте найдут ещё неисправность?</summary>
+            <div class="faq__body"><p>Мастер обязан уведомить вас о дополнительных неисправностях до выполнения работ. Без вашего согласия смета не растёт — это пункт договора.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Можно приехать без записи?</summary>
+            <div class="faq__body"><p>Приём — по предварительной записи. Без записи примут только при наличии свободного мастера.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Как оплатить и когда заберу машину?</summary>
+            <div class="faq__body"><p>К оплате принимаются наличные, банковские карты и СБП. Автомобиль выдаётся только после полной оплаты.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Можно отказаться от ремонта?</summary>
+            <div class="faq__body"><p>До начала работ — да. Если ремонт уже начат, оплачиваются фактически выполненные работы. Возврат денег возможен только за услуги, которые фактически не были оказаны.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--contact contact" id="zayavka" aria-labelledby="zayavka-title">
+      <div class="shell">
+        <header class="section__head">
+          <p class="eyebrow"><span class="eyebrow__index">07</span><span class="eyebrow__text">Связь</span></p>
+          <h2 class="section__title" id="zayavka-title">Оставьте номер<br>перезвоним</h2>
+          <p class="section__lead">В течение 15 минут в рабочее время. Поможем выбрать окно и сориентируем по стоимости до визита.</p>
+        </header>
+
+        <div class="contact__grid">
+          <div class="contact__form-wrap">
+            <div class="contact__form-head">
+              <span>Заявка на звонок</span>
+              <span>Форма 07-А</span>
+            </div>
+
+            <form class="form" id="callback-form" novalidate>
+              <div class="form__grid">
+                <div class="field">
+                  <label for="f-name">Как вас зовут <span class="req" aria-hidden="true">*</span></label>
+                  <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" placeholder="Иван" aria-describedby="f-name-error">
+                  <p class="field__error" id="f-name-error" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="f-phone">Телефон <span class="req" aria-hidden="true">*</span></label>
+                  <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7 (___) ___-__-__" aria-describedby="f-phone-error">
+                  <p class="field__error" id="f-phone-error" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="f-car">Автомобиль <span class="field__hint">необязательно</span></label>
+                  <input id="f-car" name="car" type="text" autocomplete="off" placeholder="Например, Skoda Octavia, 2019">
+                </div>
+                <div class="field">
+                  <label for="f-service">Услуга <span class="field__hint">необязательно</span></label>
+                  <select id="f-service" name="service">
+                    <option value="">Подскажет мастер</option>
+                    <option value="Диагностика">Диагностика</option>
+                    <option value="ТО по регламенту">ТО по регламенту</option>
+                    <option value="Двигатель и ГРМ">Двигатель и ГРМ</option>
+                    <option value="Подвеска и рулевое">Подвеска и рулевое</option>
+                    <option value="Тормоза">Тормоза</option>
+                    <option value="Климат и зажигание">Климат и зажигание</option>
+                  </select>
+                </div>
+                <div class="field field--full">
+                  <label for="f-comment">Что беспокоит <span class="field__hint">необязательно</span></label>
+                  <textarea id="f-comment" name="comment" rows="3" maxlength="600" placeholder="Стук спереди на неровностях, появился на прошлой неделе"></textarea>
+                  <p class="field__counter" id="f-comment-counter" aria-hidden="true">0 / 600</p>
+                </div>
+              </div>
+
+              <div class="form__consent">
+                <input id="f-consent" name="consent" type="checkbox" required aria-describedby="f-consent-error">
+                <label for="f-consent">Согласен на обработку персональных данных и принимаю <a href="privacy.html">политику конфиденциальности</a></label>
+              </div>
+              <p class="field__error field__error--consent" id="f-consent-error" hidden></p>
+
+              <div class="field field--trap" aria-hidden="true">
+                <label for="f-company">Не заполняйте это поле</label>
+                <input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off">
+              </div>
+
+              <p class="form__error" id="form-error" role="alert" hidden></p>
+
+              <div class="form__foot">
+                <button class="btn btn--accent form__submit" id="submit-btn" type="submit">
+                  <span class="form__submit-label" id="submit-label">Отправить заявку</span>
+                  <svg class="icon btn__icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+                </button>
+                <p class="form__note">Заявка сразу уходит в мастерскую. Перезвоним в часы работы сервиса.</p>
+              </div>
+            </form>
+
+            <div class="form-success" id="form-success" role="status" hidden>
+              <span class="form-success__icon" aria-hidden="true">
+                <svg class="icon" focusable="false"><use href="#i-check"/></svg>
+              </span>
+              <h3 class="form-success__title">Заявка принята</h3>
+              <p class="form-success__text">В реальном сервисе мы бы перезвонили в течение 15 минут. Сейчас это демонстрация — данные никуда не ушли.</p>
+              <button class="btn btn--ghost-dark" id="reset-form" type="button">Отправить ещё одну</button>
+            </div>
+          </div>
+
+          <aside class="contact__aside" id="kontakty" aria-label="Контакты автосервиса">
+            <dl class="contact__facts">
+              <div class="contact__fact">
+                <dt>Режим работы</dt>
+                <dd>Пн–Пт 09:00–19:00<br>Сб 10:00–17:00 · Вс — выходной</dd>
+              </div>
+              <div class="contact__fact">
+                <dt>Приём</dt>
+                <dd>по предварительной записи</dd>
+              </div>
+            </dl>
+
+            </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="site-footer__top">
+        <a class="logo logo--footer" href="#top" aria-label="«Шестерёнка» — в начало страницы">
+          <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <g fill="currentColor">
+              <rect x="18" y="0.6" width="4" height="7.4" rx="1"/>
+              <rect x="18" y="0.6" width="4" height="7.4" rx="1" transform="rotate(45 20 20)"/>
+              <rect x="18" y="0.6" width="4" height="7.4" rx="1" transform="rotate(90 20 20)"/>
+              <rect x="18" y="0.6" width="4" height="7.4" rx="1" transform="rotate(135 20 20)"/>
+              <rect x="18" y="0.6" width="4" height="7.4" rx="1" transform="rotate(180 20 20)"/>
+              <rect x="18" y="0.6" width="4" height="7.4" rx="1" transform="rotate(225 20 20)"/>
+              <rect x="18" y="0.6" width="4" height="7.4" rx="1" transform="rotate(270 20 20)"/>
+              <rect x="18" y="0.6" width="4" height="7.4" rx="1" transform="rotate(315 20 20)"/>
+            </g>
+            <circle cx="20" cy="20" r="11.2" fill="none" stroke="currentColor" stroke-width="2.4"/>
+            <circle cx="20" cy="20" r="3.8" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          </svg>
+          <span class="logo__text">Шестерёнка<span class="logo__sub">автосервис · Москва</span></span>
+        </a>
+
+        <nav class="site-footer__nav" aria-label="Навигация в подвале">
+          <a href="#uslugi">Услуги</a>
+          <a href="#ceny">Цены</a>
+          <a href="#otzyvy">Отзывы</a>
+          <a href="#faq">Вопросы</a>
+          <a href="#zayavka">Заказать звонок</a>
+        </nav>
+
+        <p class="site-footer__tag">Сервис, где всё сходится.<br><span>Москва · Пн–Пт 09:00–19:00 · Сб 10:00–17:00</span></p>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p>© 2026 Автосервис «Шестерёнка». Демонстрационный проект.</p>
+        <p><a href="privacy.html">Политика конфиденциальности</a> · <a href="sitemap.html">Карта сайта</a></p>
+      </div>
+    </div>
+    <p class="site-footer__word" aria-hidden="true">ШЕСТЕРЁНКА</p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

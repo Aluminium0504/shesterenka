@@ -1,0 +1,316 @@
+{
+    "name":  "Шестерёнка — заявки с лендинга → Google Sheets",
+    "nodes":  [
+                  {
+                      "parameters":  {
+                                         "httpMethod":  "POST",
+                                         "path":  "shesternya-lead",
+                                         "responseMode":  "responseNode",
+                                         "options":  {
+                                                         "allowedOrigins":  "https://q-zeta-nine.vercel.app"
+                                                     }
+                                     },
+                      "id":  "9a3bc1ec-0486-4376-9c42-87a8098f0c7c",
+                      "name":  "Webhook — заявка с лендинга",
+                      "type":  "n8n-nodes-base.webhook",
+                      "typeVersion":  2,
+                      "position":  [
+                                       -620,
+                                       80
+                                   ],
+                      "webhookId":  "9840bd86-54a0-4707-beef-822aa8e76a32"
+                  },
+                  {
+                      "parameters":  {
+                                         "jsCode":  "// Нормализация заявки с лендинга и повторная проверка на сервере.\n// Клиентская валидация — только UX, входным данным доверять нельзя.\nconst item = $input.first().json;\nconst body = (item \u0026\u0026 item.body \u0026\u0026 typeof item.body === \u0027object\u0027) ? item.body : item;\n\nfunction text(value, maxLength) {\n  const raw = (value === undefined || value === null) ? \u0027\u0027 : String(value);\n  return raw.replace(/\\s+/g, \u0027 \u0027).trim().slice(0, maxLength);\n}\n\nfunction normalizePhone(value) {\n  const digits = String(value).replace(/\\D/g, \u0027\u0027);\n  let ten = \u0027\u0027;\n  if (digits.length === 10) {\n    ten = digits;\n  } else if (digits.length === 11 \u0026\u0026 (digits.charAt(0) === \u00277\u0027 || digits.charAt(0) === \u00278\u0027)) {\n    ten = digits.slice(1);\n  }\n  if (ten === \u0027\u0027) {\n    return \u0027\u0027;\n  }\n  return \u0027+7 (\u0027 + ten.slice(0, 3) + \u0027) \u0027 + ten.slice(3, 6) + \u0027-\u0027 + ten.slice(6, 8) + \u0027-\u0027 + ten.slice(8, 10);\n}\n\nconst name = text(body.name, 120);\nconst phone = normalizePhone(text(body.phone, 40));\nconst car = text(body.car, 120);\nconst service = text(body.service, 60);\nconst issue = text(body.comment, 1000);\nconst consent = body.consent === true || body.consent === \u0027true\u0027 || body.consent === \u0027on\u0027;\n\nconst problems = [];\nif (name.length \u003c 2) {\n  problems.push(\u0027имя\u0027);\n}\nif (phone === \u0027\u0027) {\n  problems.push(\u0027телефон\u0027);\n}\nif (!consent) {\n  problems.push(\u0027согласие\u0027);\n}\n\nreturn [{\n  json: {\n    valid: problems.length === 0,\n    reason: problems.length \u003e 0 ? \u0027Некорректные поля: \u0027 + problems.join(\u0027, \u0027) : \u0027\u0027,\n    name: name,\n    phone: phone,\n    car: car,\n    service: service,\n    issue: issue\n  }\n}];"
+                                     },
+                      "id":  "eb62bd4b-771c-4b22-8f0a-f4b24dd4823d",
+                      "name":  "Нормализация и проверка",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       -340,
+                                       80
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "leftValue":  "",
+                                                                            "typeValidation":  "strict",
+                                                                            "version":  2
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "id":  "31742ae2-e422-4697-9597-ced3839262f7",
+                                                                                   "leftValue":  "={{ $json.valid }}",
+                                                                                   "rightValue":  "",
+                                                                                   "operator":  {
+                                                                                                    "type":  "boolean",
+                                                                                                    "operation":  "true",
+                                                                                                    "singleValue":  true
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "0110202a-d875-4778-8ff4-4c68a2e2cbb8",
+                      "name":  "Данные валидны?",
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.2,
+                      "position":  [
+                                       -80,
+                                       80
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "append",
+                                         "documentId":  {
+                                                            "__rl":  true,
+                                                            "value":  "ВСТАВЬ_СЮДА_ID_ТАБЛИЦЫ",
+                                                            "mode":  "id",
+                                                            "cachedResultName":  "Заявки Шестерёнка"
+                                                        },
+                                         "sheetName":  {
+                                                           "__rl":  true,
+                                                           "value":  "gid=0",
+                                                           "mode":  "list",
+                                                           "cachedResultName":  "Заявки",
+                                                           "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/ВСТАВЬ_СЮДА_ID_ТАБЛИЦЫ/edit#gid=0"
+                                                       },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "имя":  "={{ $json.name }}",
+                                                                       "телефон":  "={{ $json.phone }}",
+                                                                       "марка":  "={{ $json.car }}",
+                                                                       "услуга":  "={{ $json.service }}",
+                                                                       "что случилось":  "={{ $json.issue }}",
+                                                                       "время":  "={{ $now.setZone(\u0027Europe/Moscow\u0027).toFormat(\u0027yyyy-MM-dd HH:mm:ss\u0027) }}",
+                                                                       "статус":  "новая"
+                                                                   },
+                                                         "matchingColumns":  [
+
+                                                                             ],
+                                                         "schema":  [
+                                                                        {
+                                                                            "id":  "имя",
+                                                                            "displayName":  "имя",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "type":  "string",
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "телефон",
+                                                                            "displayName":  "телефон",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "type":  "string",
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "марка",
+                                                                            "displayName":  "марка",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "type":  "string",
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "услуга",
+                                                                            "displayName":  "услуга",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "type":  "string",
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "что случилось",
+                                                                            "displayName":  "что случилось",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "type":  "string",
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "время",
+                                                                            "displayName":  "время",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "canBeUsedToMatch":  false,
+                                                                            "type":  "string",
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "статус",
+                                                                            "displayName":  "статус",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "canBeUsedToMatch":  false,
+                                                                            "type":  "string",
+                                                                            "removed":  false
+                                                                        }
+                                                                    ]
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "3420bc1e-32b6-4e89-8748-42da54963315",
+                      "name":  "Добавить строку в Google Sheets",
+                      "type":  "n8n-nodes-base.googleSheets",
+                      "typeVersion":  4.5,
+                      "position":  [
+                                       200,
+                                       -60
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "respondWith":  "json",
+                                         "responseBody":  "={{ { \"ok\": true } }}",
+                                         "options":  {
+                                                         "responseCode":  200
+                                                     }
+                                     },
+                      "id":  "c7021172-5a84-4956-8089-ba5f17aa1e8b",
+                      "name":  "Ответ 200",
+                      "type":  "n8n-nodes-base.respondToWebhook",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       480,
+                                       -60
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "respondWith":  "json",
+                                         "responseBody":  "={{ { \"ok\": false, \"error\": $json.reason } }}",
+                                         "options":  {
+                                                         "responseCode":  400
+                                                     }
+                                     },
+                      "id":  "f92a590b-a706-4f74-ac4c-3ed832005da1",
+                      "name":  "Ответ 400",
+                      "type":  "n8n-nodes-base.respondToWebhook",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       200,
+                                       220
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "### Как подключить\n\n1. В Google Таблице первая строка — заголовки ровно так:\n**имя | телефон | марка | услуга | что случилось | время | статус**\n\n2. Узел «Добавить строку в Google Sheets» → выбери Credential (Google Sheets OAuth2), вставь ID таблицы и выбери лист.\nЕсли после этого поля столбцов опустели — нажми обновить и перевыбери значения из списка.\n\n3. Активируй workflow. Production URL вебхука:\n**https://\u003cтвой-n8n\u003e/webhook/shesternya-lead**\n\n4. Проверка без лендинга (PowerShell):\ncurl.exe -X POST \"https://\u003cтвой-n8n\u003e/webhook/shesternya-lead\" -H \"Content-Type: application/json\" -d \"{\\\"name\\\":\\\"Тест\\\",\\\"phone\\\":\\\"+7 999 123-45-67\\\",\\\"car\\\":\\\"Skoda Octavia\\\",\\\"comment\\\":\\\"стук спереди\\\",\\\"consent\\\":true}\"\n\nОтвет 200 {\"ok\":true} и новая строка в таблице.",
+                                         "height":  340,
+                                         "width":  480,
+                                         "color":  7
+                                     },
+                      "id":  "bcdce4a5-ce3c-4d49-a17b-0e1ff5c83787",
+                      "name":  "Инструкция",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       -660,
+                                       -360
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "### Со стороны лендинга\n\n- В `index.html` в meta CSP добавить источник вебхука:\n`connect-src \u0027self\u0027 https://\u003cтвой-n8n\u003e` — иначе fetch заблокируется политикой.\n- Тело запроса (JSON): `{ name, phone, car, service, comment, consent: true }`\n- Ответы: 200 `{\"ok\":true}` — показать форму успеха;\n  400 `{\"ok\":false,\"error\":\"...\"}` — показать ошибку, не терять данные.\n- `allowedOrigins` в узле Webhook уже ограничен https://q-zeta-nine.vercel.app.\n  При смене домена — поправить здесь.\n- Открытый вебхук можно спамить: скрытое поле `company` на лендинге уже стоит:\n  заполнено — показываем успех и ничего не отправляем.\n  На вебхуке остаётся проверка частоты по IP (execution count / Redis).",
+                                         "height":  300,
+                                         "width":  520,
+                                         "color":  5
+                                     },
+                      "id":  "700e2deb-964a-4c86-81d3-62efa871fdf7",
+                      "name":  "Лендинг",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       -60,
+                                       380
+                                   ]
+                  }
+              ],
+    "connections":  {
+                        "Webhook — заявка с лендинга":  {
+                                                            "main":  [
+                                                                         {
+                                                                             "node":  "Нормализация и проверка",
+                                                                             "type":  "main",
+                                                                             "index":  0
+                                                                         }
+                                                                     ]
+                                                        },
+                        "Нормализация и проверка":  {
+                                                        "main":  [
+                                                                     {
+                                                                         "node":  "Данные валидны?",
+                                                                         "type":  "main",
+                                                                         "index":  0
+                                                                     }
+                                                                 ]
+                                                    },
+                        "Данные валидны?":  {
+                                                "main":  [
+                                                             [
+                                                                 {
+                                                                     "node":  "Добавить строку в Google Sheets",
+                                                                     "type":  "main",
+                                                                     "index":  0
+                                                                 }
+                                                             ],
+                                                             [
+                                                                 {
+                                                                     "node":  "Ответ 400",
+                                                                     "type":  "main",
+                                                                     "index":  0
+                                                                 }
+                                                             ]
+                                                         ]
+                                            },
+                        "Добавить строку в Google Sheets":  {
+                                                                "main":  [
+                                                                             {
+                                                                                 "node":  "Ответ 200",
+                                                                                 "type":  "main",
+                                                                                 "index":  0
+                                                                             }
+                                                                         ]
+                                                            }
+                    },
+    "active":  false,
+    "settings":  {
+                     "executionOrder":  "v1"
+                 },
+    "pinData":  {
+
+                },
+    "versionId":  "d73ee62d-1b41-41f9-b716-e0035f014652",
+    "meta":  {
+                 "templateCredsSetupCompleted":  false
+             },
+    "tags":  [
+
+             ]
+}

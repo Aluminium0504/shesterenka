@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Служебные папки проекта: исходники и инструменты, не контент сайта.
+Disallow: /content/
+Disallow: /n8n/
+Disallow: /tools/
+
+Sitemap: https://q-zeta-nine.vercel.app/sitemap.xml
